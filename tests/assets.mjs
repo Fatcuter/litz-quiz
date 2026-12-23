@@ -38,6 +38,14 @@ for (const type of ['install', 'activate']) {
   await work;
 }
 assert.deepEqual(removed.sort(), ['dfy-ttbk-v1-data', 'dfy-ttbk-v1-shell']);
+for (const [file, source] of [['ASSETS-LICENSE.txt', '../ASSETS-LICENSE.md'], ['LICENSE.txt', '../LICENSE']]) {
+  assert.ok(read('index.html').includes('href="' + file + '"'));
+  events.fetch({
+    request: { method: 'GET', mode: 'navigate', url: scope + file },
+    respondWith(promise) { work = promise; }
+  });
+  assert.equal((await work).toString().replaceAll('\r\n', '\n'), read(source).replaceAll('\r\n', '\n'));
+}
 events.fetch({
   request: { method: 'GET', mode: 'navigate', url: scope },
   respondWith(promise) { work = promise; }
