@@ -1,0 +1,16 @@
+{
+  "name": "莉谢的题库",
+  "short_name": "莉谢的题库",
+  "description": "莉谢喊你刷题啦 · 离线可用的刷题应用",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1740",
+  "theme_color": "#455bd1",
+  "icons": [
+    { "src": "icons/litz-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/litz-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/litz-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
