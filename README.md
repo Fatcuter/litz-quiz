@@ -2,7 +2,10 @@
 
 一款可以带着自己的 JSON 题库离线练习的网页应用。无需登录，题目、错题、收藏和进度保存在当前浏览器。
 
-![莉谢与星空](public/litz-banner.jpg)
+<p align="center">
+  <img src="docs/home.png" width="42%" alt="手机首页，含示例题和题库导入入口">
+  <img src="docs/practice.png" width="42%" alt="快刷模式下的第一道示例题">
+</p>
 
 ## 先试一道题
 
@@ -50,7 +53,19 @@ python -m http.server 8000 --bind 127.0.0.1 --directory public
 
 访问 [本机预览](http://127.0.0.1:8000/)。首次完整加载并成功安装 Service Worker 后可离线使用。开发时若仍出现旧资源，请检查 Service Worker 缓存，避免清除存有真实练习记录的站点数据。
 
-## 测试与部署
+## 部署到 Cloudflare Pages
+
+使用 [Direct Upload（直接上传）](https://developers.cloudflare.com/pages/get-started/direct-upload/) 更新已有站点时，按以下步骤操作。
+
+1. 如果已有练习记录，先在原站点导出进度并保留题库原件。
+2. 在 Cloudflare 的 Workers & Pages 中打开已有的 Pages 项目，新建一次部署。先选择预览环境测试。
+3. 上传 `litz-quiz-v1.4.6-pages.zip`，或直接拖入 `public` 文件夹。打开压缩包应能直接看到 `index.html`、`_headers` 和 `sw.js`。不要上传整个仓库或个人题库。
+4. 在预览地址点击「开始体验」，检查手机排版、答题反馈和刷新后的显示。预览地址与正式域名的练习记录相互独立。
+5. 确认无误后，使用同一份文件部署到生产环境。打开正式域名，检查版本号和原有进度。
+
+如果项目已经关联 Git 仓库，将输出目录设为 `public`，无需构建命令。网站的访问权限与 GitHub 仓库的可见性分别管理。
+
+## 测试与维护
 
 使用 Node.js 22 或更高版本，无需安装项目依赖。
 

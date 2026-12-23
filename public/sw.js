@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-const SHELL = 'litz-quiz-v1-shell';
+const SHELL = 'litz-quiz-v2-shell';
 const assets = ['./','./manifest.webmanifest','./LICENSE.txt','./litz-banner.jpg','./stars.jpg','./stars-mobile.jpg',
   './litz-faces.png','./icons/litz-180.png','./icons/litz-192.png','./icons/litz-512.png'];
 const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href));
